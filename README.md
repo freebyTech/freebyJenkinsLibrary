@@ -16,6 +16,11 @@ The following custom steps are defined by this shared library:
 |                  | in the ```/src``` directory as that is where it will attempt to find it. |
 | getApproval      | Get approval for a deployment operation to the local kubernetes cluster. |
 | deploy           | Deploy to the local kubernetes instance.                                 |
+| pathsChanged     | ```pathsChanged(['service/', 'deploy/service/'])``` is true if any of    |
+|                  | the paths changed since the branch's last successful build (or the       |
+|                  | build was started by hand, or there is no earlier successful build).     |
+|                  | Lets a repository with several services build and deploy only the        |
+|                  | services that changed. Call it inside the Jenkinsfile's ```node```.      |
 
 ## Required Environment Variables
 
