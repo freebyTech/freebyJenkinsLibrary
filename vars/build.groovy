@@ -28,12 +28,11 @@ BuildInfo call(def script, String versionPrefix, String repository, String image
                 container('freeby-agent')
                 {
                     checkout scm
-                    buildInfo.checkForVersionOverrideTags(versionPrefix, repository, imageName)
+                    buildInfo.claimVersion(versionPrefix, repository, imageName)
                     echo '--------------------------------------------------'
                     echo "Building version ${buildInfo.version} for branch ${env.BRANCH_NAME}"
                     echo '--------------------------------------------------'          
                     currentBuild.displayName = "# " + buildInfo.version
-                    buildInfo.pushTag()
                 }
             }
 
