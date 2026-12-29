@@ -79,7 +79,14 @@ BuildInfo call(def script, String version, String repository, String imageName, 
                         }
                         if(registryPublish) {
                             img.push()
+                            // Moving tags for images that are pulled by tag instead of by version (the job runner):
+                            // develop publishes 'beta' (beta pulls it), main or master publishes 'latest' (production pulls it).
+                            // Until 2026-12-29 develop published 'latest'; nothing pulled it.
                             if("develop".equalsIgnoreCase(env.BRANCH_NAME))
+                            {
+                                img.push('beta')
+                            }
+                            else if("main".equalsIgnoreCase(env.BRANCH_NAME) || "master".equalsIgnoreCase(env.BRANCH_NAME))
                             {
                                 img.push('latest')
                             }
